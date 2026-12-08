@@ -920,5 +920,37 @@
     saveState(); render(); window.scrollTo(0, 0);
   });
 
+  // Refero + Figma UX enhancements: reading progress rail, 1-6 view shortcuts, Esc drawer close, Back-to-Top
+  const progEl = document.createElement("div");
+  progEl.className = "read-progress";
+  document.body.prepend(progEl);
+
+  const topBtn = document.createElement("button");
+  topBtn.className = "back-top-btn";
+  topBtn.type = "button";
+  topBtn.setAttribute("aria-label", "Back to top");
+  topBtn.textContent = "↑";
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(topBtn);
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progEl.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+    topBtn.classList.toggle("show", window.scrollY > 360);
+  }, { passive: true });
+
+  const viewKeys = ["dashboard", "quests", "father", "triad", "toolkit", "badges"];
+  document.addEventListener("keydown", (e) => {
+    const tag = (document.activeElement?.tagName || "").toLowerCase();
+    if (e.key === "Escape") {
+      document.getElementById("sidebar")?.classList.remove("open");
+    } else if (!e.metaKey && !e.ctrlKey && !e.altKey && tag !== "input" && tag !== "textarea" && tag !== "select") {
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < viewKeys.length) {
+        S.view = viewKeys[idx]; saveState(); render(); window.scrollTo(0, 0);
+      }
+    }
+  });
+
   render();
 })();
