@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Builder Pro Path — Zero to Pro Gamified Academy (HU / EN)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuBtn" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="brand-badge">⚡</div>
+          <div>
+            <div class="brand-title" id="brandTitle">AI Builder Pro Path</div>
+            <div class="brand-sub" id="brandSub">Kezdőtől a Profiig · 11. évfolyam · HU / EN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="xp-hud" id="xpHud">
+          <div class="xp-row">
+            <span class="rank-pill" id="rankBadge">Lv.1 Szikra</span>
+            <span class="xp-numbers" id="xpNumbers">0 / 500 XP</span>
+            <span class="streak-pill" id="streakBadge">🔥 0</span>
+          </div>
+          <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="hu">HU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button id="themeBtn" class="icon-btn" title="Theme">☀</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="nav-section">
+          <div class="nav-heading" id="navHeadingMain">Központ</div>
+          <button class="nav-item active" data-view="dashboard">
+            <span>◈</span><span data-i18n="nav_dashboard">Küldetéstérkép</span>
+          </button>
+          <button class="nav-item" data-view="quests">
+            <span>⚔</span><span data-i18n="nav_quests">6 Felvonás · 24 Küldetés</span>
+          </button>
+          <button class="nav-item" data-view="father">
+            <span>🤝</span><span data-i18n="nav_father">Tóth István Útmutató (12)</span>
+          </button>
+          <button class="nav-item" data-view="triad">
+            <span>🏛</span><span data-i18n="nav_triad">Hármas Tanács (6)</span>
+          </button>
+          <button class="nav-item" data-view="toolkit">
+            <span>🧰</span><span data-i18n="nav_toolkit">$8 ChatGPT & Ingyenes Eszközök</span>
+          </button>
+          <button class="nav-item" data-view="badges">
+            <span>🏆</span><span data-i18n="nav_badges">Jelvények & Export</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-heading" id="navHeadingActs">Felvonások</div>
+          <nav id="actNav" class="act-nav"></nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="btn small full" id="exportBriefBtn" data-i18n="btn_export_brief">📄 Hármas Tanács riport (.md)</button>
+        </div>
+      </aside>
+
+      <main class="main" id="main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
